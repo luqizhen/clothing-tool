@@ -4,7 +4,7 @@
 class QWeatherService {
   constructor() {
     this.BASE_URL = 'https://devapi.qweather.com/v7';
-    this.API_KEY = 'YOUR_API_KEY_HERE';  // TODO: 请替换为你的API Key
+    this.API_KEY = '193f16f490224be38a1608848e7a3583';
   }
   
   async getCurrentWeather(location) {
