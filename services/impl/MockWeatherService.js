@@ -3,9 +3,14 @@
  */
 class MockWeatherService {
   
-  async getCurrentWeather(location) {
+  async getCurrentWeather(location, dateStr) {
     await this.delay(500);
-    const temp = this.getTempByCity(location);
+    // 根据日期调整温度（简单模拟季节变化）
+    const date = dateStr ? new Date(dateStr) : new Date();
+    const month = date.getMonth();
+    const baseTemp = this.getTempByCity(location);
+    const seasonAdjust = this.getSeasonAdjust(month);
+    const temp = baseTemp + seasonAdjust;
     
     return {
       temp,
@@ -16,21 +21,25 @@ class MockWeatherService {
       windSpeed: Math.floor(Math.random() * 20) + 5 + 'km/h',
       windDirection: this.getRandomWindDirection(),
       uvIndex: Math.floor(Math.random() * 5) + 1,
-      updateTime: new Date().toLocaleString('zh-CN')
+      updateTime: date.toLocaleString('zh-CN')
     };
   }
 
-  async getForecast(location, days) {
+  async getForecast(location, days, startDateStr) {
     days = days || 3;
     await this.delay(300);
+    const startDate = startDateStr ? new Date(startDateStr) : new Date();
     const baseTemp = this.getTempByCity(location);
+    const month = startDate.getMonth();
+    const seasonAdjust = this.getSeasonAdjust(month);
+    const adjustedBaseTemp = baseTemp + seasonAdjust;
+    
     const forecasts = [];
-    const today = new Date();
     
     for (let i = 0; i < days; i++) {
-      const date = new Date(today);
+      const date = new Date(startDate);
       date.setDate(date.getDate() + i);
-      const tempMax = baseTemp + Math.floor(Math.random() * 5) - 2;
+      const tempMax = adjustedBaseTemp + Math.floor(Math.random() * 5) - 2;
       const tempMin = tempMax - Math.floor(Math.random() * 8) - 3;
       
       forecasts.push({
@@ -48,6 +57,13 @@ class MockWeatherService {
       });
     }
     return forecasts;
+  }
+
+  // 根据月份调整温度（模拟季节变化）
+  getSeasonAdjust(month) {
+    // 简单模拟：冬冷夏暖
+    const avgTemp = [0, 2, 5, 10, 15, 18, 20, 20, 15, 10, 5, 0]; // 月份平均温度偏移
+    return avgTemp[month];
   }
 
   // 根据城市获取温度

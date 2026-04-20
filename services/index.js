@@ -15,12 +15,12 @@ class WeatherServiceAdapter {
     this.weatherService = new MockWeatherService();
   }
   
-  async getCurrentWeather(cityName) {
-    return this.weatherService.getCurrentWeather(cityName);
+  async getCurrentWeather(cityName, dateStr) {
+    return this.weatherService.getCurrentWeather(cityName, dateStr);
   }
   
-  async getForecast(cityName, days) {
-    return this.weatherService.getForecast(cityName, days);
+  async getForecast(cityName, days, startDateStr) {
+    return this.weatherService.getForecast(cityName, days, startDateStr);
   }
 }
 
@@ -30,21 +30,20 @@ const serviceLocator = {
   clothingService: new BasicClothingService(),
   luckyColorService: FiveElementsLuckyColorService,
   
-  async getCurrentWeather(cityName) {
-    return this.weatherService.getCurrentWeather(cityName);
+  async getCurrentWeather(cityName, dateStr) {
+    return this.weatherService.getCurrentWeather(cityName, dateStr);
   },
   
-  async getForecast(cityName, days) {
-    return this.weatherService.getForecast(cityName, days);
+  async getForecast(cityName, days, startDateStr) {
+    return this.weatherService.getForecast(cityName, days, startDateStr);
   },
   
   getClothingAdvice(currentWeather) {
     return this.clothingService.getCurrentAdvice(currentWeather);
   },
   
-  getTodayLuckyColor() {
-    const now = new Date();
-    return this.luckyColorService.getLuckyColorInfo(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  getTodayLuckyColor(year, month, day) {
+    return this.luckyColorService.getLuckyColorInfo(year, month, day);
   }
 };
 

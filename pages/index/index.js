@@ -87,12 +87,31 @@ function findNearestCity(latitude, longitude) {
   return nearestCity;
 }
 
+// 格式化日期为 YYYY-MM-DD
+function formatDate(date) {
+  const y = date.getFullYear();
+  const m = (date.getMonth() + 1).toString().padStart(2, '0');
+  const d = date.getDate().toString().padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+// 日期加减天数
+function addDays(date, days) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
 Page({
   data: {
     cityName: '北京',
     isLocating: false,
     showCityModal: false,
+    showDatePicker: false,
     cityList: CITY_LIST,
+    
+    // 当前选择的日期
+    currentDate: formatDate(new Date()),
     
     currentWeather: {
       temp: 0,
@@ -119,8 +138,8 @@ Page({
       lunarDate: '',
       ganzhi: '',
       fiveElements: '-',
-      mainColor: { name: '-', hex: '#CCCCCC', meaning: '加载中...' },
-      colors: [],
+      greatColors: [],
+      goodColors: [],
       luckyNumbers: []
     },
     
@@ -212,15 +231,16 @@ Page({
     this.loadLuckyColor();
   },
 
-  // 加载天气数据
+  // 加载天气数据（使用当前选择日期）
   async loadWeatherData() {
     const cityName = this.data.cityName;
+    const currentDate = this.data.currentDate;
     wx.showLoading({ title: '加载中...' });
     
     try {
-      const currentWeather = await serviceLocator.getCurrentWeather(cityName);
+      const currentWeather = await serviceLocator.getCurrentWeather(cityName, currentDate);
       const clothingAdvice = serviceLocator.getClothingAdvice(currentWeather);
-      const forecasts = await serviceLocator.getForecast(cityName, 5);
+      const forecasts = await serviceLocator.getForecast(cityName, 5, currentDate);
       this.setData({ currentWeather, clothingAdvice, forecasts });
     } catch (error) {
       console.error('加载天气数据失败:', error);
@@ -230,14 +250,46 @@ Page({
     }
   },
 
-  // 加载幸运色
+  // 加载幸运色（使用当前选择日期）
   loadLuckyColor() {
     try {
-      const luckyColor = serviceLocator.getTodayLuckyColor();
+      const date = new Date(this.data.currentDate);
+      const luckyColor = serviceLocator.getTodayLuckyColor(date.getFullYear(), date.getMonth() + 1, date.getDate());
       this.setData({ luckyColor });
     } catch (error) {
       console.error('获取幸运色失败:', error);
     }
+  },
+
+  // 日期选择相关
+  onSelectDate() {
+    this.setData({ showDatePicker: true });
+  },
+
+  onCloseDatePicker() {
+    this.setData({ showDatePicker: false });
+  },
+
+  onPreDay() {
+    const current = new Date(this.data.currentDate);
+    const newDate = addDays(current, -1);
+    this.setData({ currentDate: formatDate(newDate) });
+    this.loadWeatherData();
+    this.loadLuckyColor();
+  },
+
+  onNextDay() {
+    const current = new Date(this.data.currentDate);
+    const newDate = addDays(current, 1);
+    this.setData({ currentDate: formatDate(newDate) });
+    this.loadWeatherData();
+    this.loadLuckyColor();
+  },
+
+  onDateChange(e) {
+    this.setData({ currentDate: e.detail.value, showDatePicker: false });
+    this.loadWeatherData();
+    this.loadLuckyColor();
   },
 
   // 打开城市选择弹窗
@@ -258,34 +310,24 @@ Page({
   // 选择城市
   onChooseCity(e) {
     const city = e.currentTarget.dataset.city;
-    console.log('选择城市:', city);
     this.updateCityAndLoad(city);
   },
 
-  // 手动定位
-  onLocate() {
-    this.doLocate();
+  // 格式化日期显示
+  formatDisplayDate(dateStr) {
+    const date = new Date(dateStr);
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    const weekday = weekdays[date.getDay()];
+    return `${month}月${day}日 ${weekday}`;
   },
 
-  // 格式化日期
+  // 格式化预报日期
   formatDate(dateStr) {
     const date = new Date(dateStr);
-    const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-    const today = new Date();
-    
-    if (date.toDateString() === today.toDateString()) return '今天';
-    
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    if (date.toDateString() === tomorrow.toDateString()) return '明天';
-    
-    return weekdays[date.getDay()];
-  },
-
-  // 下拉刷新
-  onPullDownRefresh() {
-    this.loadWeatherData();
-    this.loadLuckyColor();
-    wx.stopPullDownRefresh();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    return `${month}/${day}`;
   }
 });

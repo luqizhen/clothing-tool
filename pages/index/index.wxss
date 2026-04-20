@@ -562,3 +562,97 @@
   color: #666;
   line-height: 1.4;
 }
+
+/* 日期选择器样式 */
+.date-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  margin-bottom: 10rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 30rpx;
+}
+
+.date-nav-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.date-display {
+  flex: 1;
+  text-align: center;
+  padding: 10rpx 20rpx;
+}
+
+.date-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+/* 日期选择弹窗 */
+.date-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.date-picker-panel {
+  background: #fff;
+  border-radius: 20rpx;
+  width: 80%;
+  max-width: 600rpx;
+  overflow: hidden;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.picker-body {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.picker-hint {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.picker-current {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #4A90E2;
+  padding: 20rpx 40rpx;
+  border: 2rpx solid #4A90E2;
+  border-radius: 16rpx;
+}

@@ -1,11 +1,20 @@
 <view class="container">
+  <!-- 日期选择 -->
+  <view class="date-selector">
+    <view class="date-nav-btn" bindtap="onPreDay" hover-class="tap-active">◀</view>
+    <view class="date-display" bindtap="onSelectDate" hover-class="tap-active">
+      <text class="date-text">{{formatDisplayDate(currentDate)}}</text>
+    </view>
+    <view class="date-nav-btn" bindtap="onNextDay" hover-class="tap-active">▶</view>
+  </view>
+
   <!-- 城市选择 -->
   <view class="city-selector">
     <view class="city-left" bindtap="onSelectCity" hover-class="tap-active">
       <text class="city-name">{{cityName}}</text>
       <text class="city-icon">▼</text>
     </view>
-    <view class="locate-btn" bindtap="onLocate" hover-class="tap-active">
+    <view class="locate-btn" bindtap="doLocate" hover-class="tap-active">
       <text class="locate-icon">{{isLocating ? '⏳' : '📍'}}</text>
       <text class="locate-text">{{isLocating ? '定位中' : '定位'}}</text>
     </view>
@@ -168,6 +177,22 @@
           </view>
         </view>
       </scroll-view>
+    </view>
+  </view>
+
+  <!-- 日期选择弹窗 -->
+  <view class="date-modal" bindtap="onCloseDatePicker" wx:if="{{showDatePicker}}">
+    <view class="date-picker-panel" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择日期</text>
+        <text class="picker-close" bindtap="onCloseDatePicker">✕</text>
+      </view>
+      <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+        <view class="picker-body">
+          <text class="picker-hint">点击下方选择日期</text>
+          <text class="picker-current">{{currentDate}}</text>
+        </view>
+      </picker>
     </view>
   </view>
 </view>
