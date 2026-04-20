@@ -1,0 +1,409 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for services/impl/MockWeatherService.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">services/impl</a> MockWeatherService.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">2.43% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1/41</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/14</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/9</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">2.77% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1/36</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * Mock天气服务实现 - 用于开发测试
+ */
+class MockWeatherService {
+  
+<span class="fstat-no" title="function not covered" >  as</span>ync getCurrentWeather(location, dateStr) {
+<span class="cstat-no" title="statement not covered" >    await this.delay(500);</span>
+    // 根据日期调整温度（简单模拟季节变化）
+    const date = <span class="cstat-no" title="statement not covered" >dateStr ? new Date(dateStr) : new Date();</span>
+    const month = <span class="cstat-no" title="statement not covered" >date.getMonth();</span>
+    const baseTemp = <span class="cstat-no" title="statement not covered" >this.getTempByCity(location);</span>
+    const seasonAdjust = <span class="cstat-no" title="statement not covered" >this.getSeasonAdjust(month);</span>
+    const temp = <span class="cstat-no" title="statement not covered" >baseTemp + seasonAdjust;</span>
+    
+<span class="cstat-no" title="statement not covered" >    return {</span>
+      temp,
+      feelsLike: temp - 2,
+      condition: this.getConditionByTemp(temp),
+      conditionCode: '100',
+      humidity: Math.floor(Math.random() * 30) + 40,
+      windSpeed: Math.floor(Math.random() * 20) + 5 + 'km/h',
+      windDirection: this.getRandomWindDirection(),
+      uvIndex: Math.floor(Math.random() * 5) + 1,
+      updateTime: date.toLocaleString('zh-CN')
+    };
+  }
+&nbsp;
+<span class="fstat-no" title="function not covered" >  as</span>ync getForecast(location, days, startDateStr) {
+<span class="cstat-no" title="statement not covered" >    days = days || 3;</span>
+<span class="cstat-no" title="statement not covered" >    await this.delay(300);</span>
+    const startDate = <span class="cstat-no" title="statement not covered" >startDateStr ? new Date(startDateStr) : new Date();</span>
+    const baseTemp = <span class="cstat-no" title="statement not covered" >this.getTempByCity(location);</span>
+    const month = <span class="cstat-no" title="statement not covered" >startDate.getMonth();</span>
+    const seasonAdjust = <span class="cstat-no" title="statement not covered" >this.getSeasonAdjust(month);</span>
+    const adjustedBaseTemp = <span class="cstat-no" title="statement not covered" >baseTemp + seasonAdjust;</span>
+    
+    const forecasts = <span class="cstat-no" title="statement not covered" >[];</span>
+    
+<span class="cstat-no" title="statement not covered" >    for (let i = <span class="cstat-no" title="statement not covered" >0;</span> i &lt; days; i++) {</span>
+      const date = <span class="cstat-no" title="statement not covered" >new Date(startDate);</span>
+<span class="cstat-no" title="statement not covered" >      date.setDate(date.getDate() + i);</span>
+      const tempMax = <span class="cstat-no" title="statement not covered" >adjustedBaseTemp + Math.floor(Math.random() * 5) - 2;</span>
+      const tempMin = <span class="cstat-no" title="statement not covered" >tempMax - Math.floor(Math.random() * 8) - 3;</span>
+      
+<span class="cstat-no" title="statement not covered" >      forecasts.push({</span>
+        date: date.toISOString().split('T')[0],
+        tempMax,
+        tempMin,
+        conditionDay: this.getRandomCondition(),
+        conditionNight: this.getRandomCondition(),
+        conditionCodeDay: '100',
+        windDirection: this.getRandomWindDirection(),
+        windSpeed: Math.floor(Math.random() * 15) + 5 + 'km/h',
+        humidity: Math.floor(Math.random() * 30) + 40,
+        uvIndex: Math.floor(Math.random() * 5) + 1,
+        precip: Math.floor(Math.random() * 100)
+      });
+    }
+<span class="cstat-no" title="statement not covered" >    return forecasts;</span>
+  }
+&nbsp;
+  // 根据月份调整温度（模拟季节变化）
+<span class="fstat-no" title="function not covered" >  ge</span>tSeasonAdjust(month) {
+    // 简单模拟：冬冷夏暖
+    const avgTemp = <span class="cstat-no" title="statement not covered" >[0, 2, 5, 10, 15, 18, 20, 20, 15, 10, 5, 0];</span> // 月份平均温度偏移
+<span class="cstat-no" title="statement not covered" >    return avgTemp[month];</span>
+  }
+&nbsp;
+  // 根据城市获取温度
+<span class="fstat-no" title="function not covered" >  ge</span>tTempByCity(city) {
+    const tempMap = <span class="cstat-no" title="statement not covered" >{</span>
+      '北京': 18, '上海': 22, '广州': 28, '深圳': 27,
+      '杭州': 20, '成都': 16, '武汉': 19, '西安': 15,
+      '南京': 19, '重庆': 24, '天津': 17, '苏州': 21,
+      '厦门': 26, '长沙': 20, '郑州': 16, '济南': 15,
+      '青岛': 18, '大连': 14, '哈尔滨': 8, '长春': 6,
+      '沈阳': 12, '石家庄': 15, '太原': 13, '呼和浩特': 10,
+      '南宁': 25, '贵阳': 18, '昆明': 20, '拉萨': 12,
+      '兰州': 14, '西宁': 10, '银川': 13, '乌鲁木齐': 5,
+      '海口': 28, '三亚': 29, '东莞': 27, '佛山': 26,
+      '无锡': 21, '宁波': 22, '温州': 23, '福州': 24,
+      '泉州': 25, '南昌': 20, '合肥': 19, '保定': 16
+    };
+<span class="cstat-no" title="statement not covered" >    return tempMap[city] || Math.floor(Math.random() * 20) + 10;</span>
+  }
+&nbsp;
+<span class="fstat-no" title="function not covered" >  ge</span>tConditionByTemp(temp) {
+<span class="cstat-no" title="statement not covered" >    if (temp &gt; 28) <span class="cstat-no" title="statement not covered" >return '晴';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (temp &gt; 20) <span class="cstat-no" title="statement not covered" >return '多云';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (temp &gt; 10) <span class="cstat-no" title="statement not covered" >return '阴';</span></span>
+<span class="cstat-no" title="statement not covered" >    return '晴';</span>
+  }
+&nbsp;
+<span class="fstat-no" title="function not covered" >  ge</span>tRandomCondition() {
+    const conditions = <span class="cstat-no" title="statement not covered" >['晴', '多云', '阴', '晴转多云', '多云转晴'];</span>
+<span class="cstat-no" title="statement not covered" >    return conditions[Math.floor(Math.random() * conditions.length)];</span>
+  }
+&nbsp;
+<span class="fstat-no" title="function not covered" >  ge</span>tRandomWindDirection() {
+    const directions = <span class="cstat-no" title="statement not covered" >['北风', '东北风', '东风', '东南风', '南风', '西南风', '西风', '西北风'];</span>
+<span class="cstat-no" title="statement not covered" >    return directions[Math.floor(Math.random() * directions.length)];</span>
+  }
+&nbsp;
+<span class="fstat-no" title="function not covered" >  de</span>lay(ms) {
+<span class="cstat-no" title="statement not covered" >    return new Promise(<span class="fstat-no" title="function not covered" >re</span>solve =&gt; <span class="cstat-no" title="statement not covered" >setTimeout(resolve, ms))</span>;</span>
+  }
+}
+&nbsp;
+module.exports = MockWeatherService;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-04-20T17:08:10.320Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    
