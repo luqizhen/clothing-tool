@@ -23,7 +23,7 @@
   <!-- 当前天气卡片 -->
   <view class="weather-card current">
     <view class="weather-main">
-      <text class="temperature">{{currentWeather.temp}}°</text>
+      <text class="temperature">{{currentWeather.temp}}</text>
       <view class="weather-info">
         <text class="condition">{{currentWeather.condition}}</text>
         <text class="feels-like">体感 {{currentWeather.feelsLike}}°</text>
