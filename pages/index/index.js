@@ -256,7 +256,7 @@ Page({
         // 今天使用实时天气 + 预报中的温度区间
         currentWeather = await serviceLocator.getCurrentWeather(cityName, currentDate);
         // 补充温度区间
-        const todayForecast = forecasts.find(f => f.date === today) || forecasts[0];
+        const todayForecast = forecasts.find(f => f.date === currentDate) || forecasts[0];
         if (todayForecast) {
           currentWeather.tempMax = todayForecast.tempMax;
           currentWeather.tempMin = todayForecast.tempMin;
@@ -264,11 +264,8 @@ Page({
         }
       } else {
         // 非今天使用预报数据中匹配日期的天气
-        const targetDate = currentDate.split('/').slice(1).join('/'); // 转换为 M/D 格式
-        const forecast = forecasts.find(f => {
-          const fDate = f.date.split('-').slice(1).join('/'); // 转换为 M/D 格式
-          return fDate === targetDate;
-        }) || forecasts[0]; // 如果没找到匹配，使用第一天的预报
+        // 统一日期格式进行匹配：YYYY-MM-DD
+        const forecast = forecasts.find(f => f.date === currentDate) || forecasts[0];
         
         currentWeather = {
           temp: forecast.tempMin + '°~' + forecast.tempMax + '°',
