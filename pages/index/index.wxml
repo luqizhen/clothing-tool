@@ -208,9 +208,9 @@
         <text class="picker-title">选择日期</text>
         <text class="picker-close" bindtap="onCloseDatePicker">✕</text>
       </view>
-      <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+      <picker mode="date" value="{{currentDate}}" start="{{dateStart}}" end="{{dateEnd}}" bindchange="onDateChange">
         <view class="picker-body">
-          <text class="picker-hint">点击下方选择日期</text>
+          <text class="picker-hint">可查询未来7天天气</text>
           <text class="picker-current">{{currentDate}}</text>
         </view>
       </picker>

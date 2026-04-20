@@ -113,6 +113,8 @@ Page({
     // 当前选择的日期
     currentDate: formatDate(new Date()),
     displayDate: '4月21日 周二',
+    dateStart: formatDate(new Date()),
+    dateEnd: formatDate(addDays(new Date(), 6)),
     
     currentWeather: {
       temp: 0,
@@ -160,10 +162,14 @@ Page({
   },
 
   initApp() {
-    // 设置当前日期显示
+    // 设置当前日期显示和可选范围
     const today = new Date();
+    const todayStr = formatDate(today);
     this.setData({
-      displayDate: this.formatDisplayDate(formatDate(today))
+      currentDate: todayStr,
+      displayDate: this.formatDisplayDate(todayStr),
+      dateStart: todayStr,
+      dateEnd: formatDate(addDays(today, 6))
     });
 
     // 优先使用保存的城市
@@ -314,6 +320,9 @@ Page({
 
   onPreDay() {
     const current = new Date(this.data.currentDate);
+    const minDate = new Date(this.data.dateStart);
+    if (current <= minDate) return; // 不能再往前
+    
     const newDate = addDays(current, -1);
     this.setData({
       currentDate: formatDate(newDate),
@@ -325,6 +334,9 @@ Page({
 
   onNextDay() {
     const current = new Date(this.data.currentDate);
+    const maxDate = new Date(this.data.dateEnd);
+    if (current >= maxDate) return; // 不能再往后
+    
     const newDate = addDays(current, 1);
     this.setData({
       currentDate: formatDate(newDate),
