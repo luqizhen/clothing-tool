@@ -93,7 +93,7 @@
 }
 
 .temperature {
-  font-size: 120rpx;
+  font-size: 72rpx;
   font-weight: bold;
   line-height: 1;
 }
