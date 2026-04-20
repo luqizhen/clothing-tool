@@ -55,6 +55,27 @@
       <text class="sensation">{{clothingAdvice.sensation}}</text>
       <text class="suggestion">{{clothingAdvice.suggestion}}</text>
       
+      <!-- 温度区间 -->
+      <view class="temp-range">
+        <text class="temp-range-label">今日温度</text>
+        <text class="temp-range-value">{{clothingAdvice.tempMax}}° / {{clothingAdvice.tempMin}}°</text>
+        <text class="temp-range-tip" wx:if="{{clothingAdvice.tempRange >= 10}}">温差较大</text>
+      </view>
+      
+      <!-- 洋葱式穿衣层 -->
+      <view class="layers-section" wx:if="{{clothingAdvice.layersDetail.length > 0}}">
+        <text class="layers-title">🧅 洋葱式/三明治穿衣法</text>
+        <view class="layers-list">
+          <view wx:for="{{clothingAdvice.layersDetail}}" wx:key="index" class="layer-item">
+            <text class="layer-icon">{{item.icon}}</text>
+            <view class="layer-info">
+              <text class="layer-name">{{item.name}}</text>
+              <text class="layer-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
       <view class="clothing-section">
         <view class="clothing-item">
           <text class="clothing-label">👕 上装</text>
@@ -73,7 +94,7 @@
       <view class="accessories" wx:if="{{clothingAdvice.accessories.length > 0}}">
         <text class="accessories-label">🎒 配件建议</text>
         <view class="accessories-list">
-          <text wx:for="{{clothingAdvice.accessories}}" wx:key="index" class="accessory-tag">{{item}}</text>
+          <text wx:for="{{clothingAdvice.accessories}}" wx:key="name" class="accessory-tag">{{item.icon}} {{item.name}}</text>
         </view>
       </view>
 
