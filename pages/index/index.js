@@ -247,7 +247,7 @@ Page({
     try {
       const currentWeather = await serviceLocator.getCurrentWeather(cityName, currentDate);
       const clothingAdvice = serviceLocator.getClothingAdvice(currentWeather);
-      const forecasts = await serviceLocator.getForecast(cityName, 3, currentDate);
+      const forecasts = await serviceLocator.getForecast(cityName, 7, currentDate);
       this.setData({ currentWeather, clothingAdvice, forecasts });
     } catch (error) {
       console.error('加载天气数据失败:', error);

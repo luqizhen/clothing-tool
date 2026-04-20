@@ -42,11 +42,14 @@ class QWeatherService {
   /**
    * 获取天气预报
    * @param {string} location - 经纬度坐标
-   * @param {number} days - 预报天数 (1-3天，和风天气免费版支持)
+   * @param {number} days - 预报天数 (3/7/10/15/30天)
    */
-  async getForecast(location, days = 3) {
-    // 和风天气免费版只支持 1-3 天预报
-    days = Math.min(Math.max(days, 1), 3);
+  async getForecast(location, days = 7) {
+    // 和风天气支持的预报天数：3d, 7d, 10d, 15d, 30d
+    const validDays = [3, 7, 10, 15, 30];
+    if (!validDays.includes(days)) {
+      days = 7; // 默认7天
+    }
     const url = `${this.BASE_URL}/weather/${days}d?location=${location}`;
     
     try {
