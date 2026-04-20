@@ -260,7 +260,7 @@ Page({
         if (todayForecast) {
           currentWeather.tempMax = todayForecast.tempMax;
           currentWeather.tempMin = todayForecast.tempMin;
-          currentWeather.temp = todayForecast.tempMax + '°~' + todayForecast.tempMin + '°';
+          currentWeather.temp = todayForecast.tempMin + '°~' + todayForecast.tempMax + '°';
         }
       } else {
         // 非今天使用预报数据中匹配日期的天气
@@ -271,10 +271,10 @@ Page({
         }) || forecasts[0]; // 如果没找到匹配，使用第一天的预报
         
         currentWeather = {
-          temp: forecast.tempMax + '°~' + forecast.tempMin + '°',
+          temp: forecast.tempMin + '°~' + forecast.tempMax + '°',
           tempMax: forecast.tempMax,
           tempMin: forecast.tempMin,
-          feelsLike: forecast.tempMin + '°',
+          feelsLike: forecast.tempMin,
           condition: forecast.conditionDay,
           conditionCode: forecast.conditionCodeDay,
           humidity: forecast.humidity,
