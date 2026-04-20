@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "穿衣天气助手",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

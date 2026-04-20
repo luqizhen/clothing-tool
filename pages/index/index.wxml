@@ -1,0 +1,173 @@
+<view class="container">
+  <!-- 城市选择 -->
+  <view class="city-selector">
+    <view class="city-left" bindtap="onSelectCity" hover-class="tap-active">
+      <text class="city-name">{{cityName}}</text>
+      <text class="city-icon">▼</text>
+    </view>
+    <view class="locate-btn" bindtap="onLocate" hover-class="tap-active">
+      <text class="locate-icon">{{isLocating ? '⏳' : '📍'}}</text>
+      <text class="locate-text">{{isLocating ? '定位中' : '定位'}}</text>
+    </view>
+  </view>
+
+  <!-- 当前天气卡片 -->
+  <view class="weather-card current">
+    <view class="weather-main">
+      <text class="temperature">{{currentWeather.temp}}°</text>
+      <view class="weather-info">
+        <text class="condition">{{currentWeather.condition}}</text>
+        <text class="feels-like">体感 {{currentWeather.feelsLike}}°</text>
+      </view>
+    </view>
+    <view class="weather-details">
+      <view class="detail-item">
+        <text class="detail-label">湿度</text>
+        <text class="detail-value">{{currentWeather.humidity}}%</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">风速</text>
+        <text class="detail-value">{{currentWeather.windSpeed}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">紫外线</text>
+        <text class="detail-value">{{currentWeather.uvIndex}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 穿衣建议卡片 -->
+  <view class="advice-card">
+    <view class="card-header">
+      <text class="card-title">👔 今日穿衣建议</text>
+      <text class="dressing-level">穿衣指数 {{clothingAdvice.level}}级</text>
+    </view>
+    <view class="card-content">
+      <text class="sensation">{{clothingAdvice.sensation}}</text>
+      <text class="suggestion">{{clothingAdvice.suggestion}}</text>
+      
+      <view class="clothing-section">
+        <view class="clothing-item">
+          <text class="clothing-label">👕 上装</text>
+          <text class="clothing-value">{{clothingAdvice.topWear}}</text>
+        </view>
+        <view class="clothing-item">
+          <text class="clothing-label">👖 下装</text>
+          <text class="clothing-value">{{clothingAdvice.bottomWear}}</text>
+        </view>
+        <view class="clothing-item">
+          <text class="clothing-label">👟 鞋子</text>
+          <text class="clothing-value">{{clothingAdvice.shoes}}</text>
+        </view>
+      </view>
+
+      <view class="accessories" wx:if="{{clothingAdvice.accessories.length > 0}}">
+        <text class="accessories-label">🎒 配件建议</text>
+        <view class="accessories-list">
+          <text wx:for="{{clothingAdvice.accessories}}" wx:key="index" class="accessory-tag">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="tips" wx:if="{{clothingAdvice.tips.length > 0}}">
+        <text class="tips-label">💡 温馨提示</text>
+        <text wx:for="{{clothingAdvice.tips}}" wx:key="index" class="tip-item">• {{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 幸运色卡片 -->
+  <view class="lucky-card">
+    <view class="card-header">
+      <text class="card-title">🎨 今日幸运色</text>
+      <text class="five-elements">{{luckyColor.fiveElements}}行属</text>
+    </view>
+    <view class="card-content">
+      <!-- 日期信息 -->
+      <view class="date-info">
+        <view class="date-row">
+          <text class="date-label">阳历</text>
+          <text class="date-value">{{luckyColor.date}}</text>
+        </view>
+        <view class="date-row">
+          <text class="date-label">阴历</text>
+          <text class="date-value">{{luckyColor.lunarDate}}</text>
+        </view>
+        <view class="date-row">
+          <text class="date-label">干支</text>
+          <text class="date-value">{{luckyColor.ganzhi}}</text>
+        </view>
+      </view>
+
+      <!-- 幸运数字 -->
+      <view class="lucky-numbers-row">
+        <text class="numbers-label">幸运数字：</text>
+        <text class="numbers-value">{{luckyColor.luckyNumbers.join('  ')}}</text>
+      </view>
+
+      <!-- 大吉颜色 -->
+      <view class="color-section">
+        <text class="section-title">🌟 大吉</text>
+        <view class="color-row great-row">
+          <view wx:for="{{luckyColor.greatColors}}" wx:key="index" class="color-box great" style="background-color: {{item.hex}}">
+            <text class="color-box-name" style="color: {{item.hex === '#FFFFFF' || item.hex === '#FFFDD0' || item.hex === '#F5F5DC' || item.hex === '#F7E7CE' || item.hex === '#90EE90' ? '#333' : '#FFF'}}">{{item.name}}</text>
+          </view>
+        </view>
+        <view class="color-reasons">
+          <text wx:for="{{luckyColor.greatColors}}" wx:key="index" class="reason-text">• {{item.reason}}</text>
+        </view>
+      </view>
+
+      <!-- 次吉颜色 -->
+      <view class="color-section">
+        <text class="section-title">✨ 次吉</text>
+        <view class="color-row good-row">
+          <view wx:for="{{luckyColor.goodColors}}" wx:key="index" class="color-box good" style="background-color: {{item.hex}}">
+            <text class="color-box-name" style="color: {{item.hex === '#FFFFFF' || item.hex === '#FFFDD0' || item.hex === '#F5F5DC' || item.hex === '#F7E7CE' || item.hex === '#90EE90' ? '#333' : '#FFF'}}">{{item.name}}</text>
+          </view>
+        </view>
+        <view class="color-reasons">
+          <text wx:for="{{luckyColor.goodColors}}" wx:key="index" class="reason-text">• {{item.reason}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未来预报 -->
+  <view class="forecast-card">
+    <view class="card-header">
+      <text class="card-title">📅 未来预报</text>
+    </view>
+    <view class="forecast-list">
+      <view wx:for="{{forecasts}}" wx:key="index" class="forecast-item">
+        <text class="forecast-date">{{formatDate(item.date)}}</text>
+        <text class="forecast-condition">{{item.conditionDay}}</text>
+        <view class="forecast-temps">
+          <text class="temp-max">{{item.tempMax}}°</text>
+          <text class="temp-min">{{item.tempMin}}°</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 城市选择弹窗 -->
+  <view class="city-modal" bindtap="onCloseCityModal" wx:if="{{showCityModal}}">
+    <view class="city-picker" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">选择城市</text>
+        <text class="picker-close" bindtap="onCloseCityModal">✕</text>
+      </view>
+      <scroll-view scroll-y class="city-list">
+        <view wx:for="{{cityList}}" wx:key="index" class="city-region">
+          <text class="region-title">{{item.region}}</text>
+          <view class="city-grid">
+            <view wx:for="{{item.cities}}" wx:for-item="city" wx:key="city" 
+                  class="city-item {{city === cityName ? 'active' : ''}}" 
+                  bindtap="onChooseCity" data-city="{{city}}">
+              <text>{{city}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

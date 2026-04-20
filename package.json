@@ -1,0 +1,20 @@
+{
+  "name": "20260420211643",
+  "version": "1.0.0",
+  "description": "一款根据天气预报智能推荐穿衣搭配和幸运色的微信小程序。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/wechat-miniprogram": "^3.4.10",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "lunar-javascript": "^1.7.7"
+  }
+}
