@@ -245,9 +245,38 @@ Page({
     wx.showLoading({ title: '加载中...' });
     
     try {
-      const currentWeather = await serviceLocator.getCurrentWeather(cityName, currentDate);
-      const clothingAdvice = serviceLocator.getClothingAdvice(currentWeather);
       const forecasts = await serviceLocator.getForecast(cityName, 7, currentDate);
+      
+      // 检查是否选择了今天
+      const today = formatDate(new Date());
+      const isToday = currentDate === today;
+      
+      let currentWeather;
+      if (isToday) {
+        // 今天使用实时天气
+        currentWeather = await serviceLocator.getCurrentWeather(cityName, currentDate);
+      } else {
+        // 非今天使用预报数据中匹配日期的天气
+        const targetDate = currentDate.split('/').slice(1).join('/'); // 转换为 M/D 格式
+        const forecast = forecasts.find(f => {
+          const fDate = f.date.split('-').slice(1).join('/'); // 转换为 M/D 格式
+          return fDate === targetDate;
+        }) || forecasts[0]; // 如果没找到匹配，使用第一天的预报
+        
+        currentWeather = {
+          temp: Math.round((forecast.tempMax + forecast.tempMin) / 2),
+          feelsLike: Math.round((forecast.tempMax + forecast.tempMin) / 2 - 2),
+          condition: forecast.conditionDay,
+          conditionCode: forecast.conditionCodeDay,
+          humidity: forecast.humidity,
+          windSpeed: forecast.windScaleDay + '级',
+          windDirection: forecast.windDirectionDay,
+          uvIndex: forecast.uvIndex,
+          updateTime: forecast.date + ' 预报'
+        };
+      }
+      
+      const clothingAdvice = serviceLocator.getClothingAdvice(currentWeather);
       this.setData({ currentWeather, clothingAdvice, forecasts });
     } catch (error) {
       console.error('加载天气数据失败:', error);
