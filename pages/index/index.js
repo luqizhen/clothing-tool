@@ -112,6 +112,7 @@ Page({
     
     // 当前选择的日期
     currentDate: formatDate(new Date()),
+    displayDate: '4月21日 周二',
     
     currentWeather: {
       temp: 0,
@@ -159,6 +160,12 @@ Page({
   },
 
   initApp() {
+    // 设置当前日期显示
+    const today = new Date();
+    this.setData({
+      displayDate: this.formatDisplayDate(formatDate(today))
+    });
+
     // 优先使用保存的城市
     const savedCity = wx.getStorageSync('selectedCity');
     if (savedCity) {
@@ -273,7 +280,10 @@ Page({
   onPreDay() {
     const current = new Date(this.data.currentDate);
     const newDate = addDays(current, -1);
-    this.setData({ currentDate: formatDate(newDate) });
+    this.setData({
+      currentDate: formatDate(newDate),
+      displayDate: this.formatDisplayDate(formatDate(newDate))
+    });
     this.loadWeatherData();
     this.loadLuckyColor();
   },
@@ -281,13 +291,21 @@ Page({
   onNextDay() {
     const current = new Date(this.data.currentDate);
     const newDate = addDays(current, 1);
-    this.setData({ currentDate: formatDate(newDate) });
+    this.setData({
+      currentDate: formatDate(newDate),
+      displayDate: this.formatDisplayDate(formatDate(newDate))
+    });
     this.loadWeatherData();
     this.loadLuckyColor();
   },
 
   onDateChange(e) {
-    this.setData({ currentDate: e.detail.value, showDatePicker: false });
+    const newDate = e.detail.value;
+    this.setData({
+      currentDate: newDate,
+      showDatePicker: false,
+      displayDate: this.formatDisplayDate(newDate)
+    });
     this.loadWeatherData();
     this.loadLuckyColor();
   },
@@ -326,8 +344,9 @@ Page({
   // 格式化预报日期
   formatDate(dateStr) {
     const date = new Date(dateStr);
+    const year = date.getFullYear();
     const month = date.getMonth() + 1;
     const day = date.getDate();
-    return `${month}/${day}`;
+    return `${year}/${month}/${day}`;
   }
 });
