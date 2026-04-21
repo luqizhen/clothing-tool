@@ -1,44 +1,37 @@
 // 五行幸运色服务
 const Lunar = require('../../utils/lunar');
 
-// 五行对应颜色（每行5个颜色）
+// 五行对应颜色（每行3个有区分度的颜色）
 const WUXING_COLORS = {
   '金': [
     { name: '白色', hex: '#FFFFFF', reason: '金主义，白色代表纯洁与正义，助你事业顺利' },
-    { name: '银色', hex: '#C0C0C0', reason: '金属光泽，银色象征财富与尊贵' },
-    { name: '金色', hex: '#FFD700', reason: '金之本色，金色寓意成功与收获' },
-    { name: '奶白色', hex: '#FFFDD0', reason: '柔和的金色调，给人温和亲切感' },
-    { name: '香槟金', hex: '#F7E7CE', reason: '优雅的金属色，提升你的人际魅力' }
+    { name: '淡金色', hex: '#FFE4B5', reason: '柔和的金属色，低调而优雅' },
+    { name: '银灰色', hex: '#C0C0C0', reason: '沉稳的金属光泽，提升你的人际魅力' }
   ],
   '木': [
-    { name: '绿色', hex: '#00FF00', reason: '木主仁，绿色代表生机与活力，助你健康平安' },
-    { name: '翠绿色', hex: '#00FC00', reason: '生机勃勃的绿色，带来无限可能' },
-    { name: '青色', hex: '#00FFFF', reason: '木之清雅，青色让人心旷神怡' },
-    { name: '墨绿色', hex: '#00B050', reason: '沉稳的木色，助你思考与决策' },
-    { name: '浅绿色', hex: '#90EE90', reason: '清新的绿色，提升你的创造力' }
+    { name: '青色', hex: '#00CED1', reason: '木之清雅，青色让人心旷神怡' },
+    { name: '翠绿色', hex: '#2E8B57', reason: '沉稳的木色，助你思考与决策' },
+    { name: '浅绿色', hex: '#98FB98', reason: '生机勃勃，焕发活力与希望' }
   ],
   '水': [
-    { name: '黑色', hex: '#000000', reason: '水主智，黑色代表深邃与智慧，助你学业进步' },
-    { name: '深蓝色', hex: '#000080', reason: '如深海般深邃，助你洞察事物本质' },
-    { name: '蓝色', hex: '#0000FF', reason: '水的本色，蓝色象征冷静与理性' },
-    { name: '海蓝色', hex: '#007FFF', reason: '海纳百川，蓝色让你心胸开阔' },
-    { name: '黑蓝色', hex: '#191970', reason: '神秘而稳重，适合思考与冥想' }
+    { name: '黑色', hex: '#1C1C1C', reason: '水主智，黑色代表深邃与智慧，助你学业进步' },
+    { name: '海蓝色', hex: '#1E90FF', reason: '海纳百川，蓝色让你心胸开阔' },
+    { name: '紫色', hex: '#9370DB', reason: '水之神秘，紫色提升你的创造力' }
   ],
   '火': [
-    { name: '红色', hex: '#FF0000', reason: '火主礼，红色代表热情与活力，助你社交顺利' },
-    { name: '赤红色', hex: '#FF4500', reason: '如火般热烈，助你燃起激情与动力' },
-    { name: '粉红色', hex: '#FF69B4', reason: '柔和的热度，增加你的人缘魅力' },
-    { name: '橙色', hex: '#FFA500', reason: '温暖的火焰色，让人感到亲切友善' },
+    { name: '红色', hex: '#FF4444', reason: '火主礼，红色代表热情与活力，助你社交顺利' },
+    { name: '橙色', hex: '#FF8C00', reason: '温暖的火焰色，让人感到亲切友善' },
     { name: '紫红色', hex: '#C71585', reason: '热烈而不失优雅，提升你的气场' }
   ],
   '土': [
-    { name: '黄色', hex: '#FFFF00', reason: '土主信，黄色代表稳重与诚信，助你获得信任' },
-    { name: '土黄色', hex: '#DAA520', reason: '大地的颜色，踏实可靠，值得信赖' },
+    { name: '土黄色', hex: '#DAA520', reason: '土主信，黄色代表稳重与诚信，助你获得信任' },
     { name: '褐色', hex: '#A0522D', reason: '沉稳的土色，助你积累财富' },
-    { name: '棕色', hex: '#8B4513', reason: '温暖而实在，让人感到安心' },
-    { name: '米色', hex: '#F5F5DC', reason: '柔和的土色调，平易近人' }
+    { name: '棕色', hex: '#8B4513', reason: '大地的衍变，温暖而实在' }
   ]
 };
+
+// 五行相邻相生关系（用于大吉次吉分配）
+const WUXING_CYCLE = ['木', '火', '土', '金', '水', '木'];
 
 // 获取日期信息
 function getDateInfo(year, month, day) {
@@ -105,12 +98,16 @@ function getLuckyColorInfo(year, month, day) {
   const dayGanIndex = lunar.getDayGanIndex();
   const dayWuXing = getDayWuXing(dayGanIndex);
   
-  // 根据五行获取颜色
-  const colors = WUXING_COLORS[dayWuXing] || WUXING_COLORS['金'];
+  // 找到当前五行在循环中的位置
+  const currentIdx = WUXING_CYCLE.indexOf(dayWuXing);
   
-  // 大吉（前2个）、次吉（后3个）
-  const greatColors = colors.slice(0, 2);
-  const goodColors = colors.slice(2, 5);
+  // 大吉：日柱五行（3色）
+  const greatWuXing = dayWuXing;
+  const greatColors = [...(WUXING_COLORS[greatWuXing] || [])];
+  
+  // 次吉：相生五行（3色）
+  const goodWuXing = WUXING_CYCLE[currentIdx + 1];
+  const goodColors = [...(WUXING_COLORS[goodWuXing] || [])];
   
   // 幸运数字
   const luckyNumbers = getLuckyNumbers(dayGanIndex);

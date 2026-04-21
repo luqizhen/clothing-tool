@@ -147,4 +147,42 @@ describe('BasicClothingService', () => {
       expect(service.getDressingLevel(temp)).toBe(expectedLevel);
     });
   });
+
+  describe('tempPreference 参数', () => {
+    it('怕热偏好（负值）应该让穿衣建议变薄', () => {
+      const weather = { temp: '25°~15°', condition: '晴' };
+      
+      const normalAdvice = service.getCurrentAdvice(weather, 0);
+      const hotPreferenceAdvice = service.getCurrentAdvice(weather, -1);  // 怕热
+      const veryHotPreferenceAdvice = service.getCurrentAdvice(weather, -2);
+
+      // 怕热用户认为当前建议太厚，系统会降低体感温度，建议更薄
+      // level 越小表示穿衣越薄（level 1=最薄，level 8=最厚）
+      expect(hotPreferenceAdvice.level).toBeLessThanOrEqual(normalAdvice.level);
+      expect(veryHotPreferenceAdvice.level).toBeLessThanOrEqual(hotPreferenceAdvice.level);
+    });
+
+    it('怕冷偏好（正值）应该让穿衣建议变厚', () => {
+      const weather = { temp: '25°~15°', condition: '晴' };
+      
+      const normalAdvice = service.getCurrentAdvice(weather, 0);
+      const coldPreferenceAdvice = service.getCurrentAdvice(weather, 1);  // 怕冷
+      const veryColdPreferenceAdvice = service.getCurrentAdvice(weather, 2);
+
+      // 怕冷用户认为当前建议太薄，系统会提高体感温度，建议更厚
+      // level 越大表示穿衣越厚
+      expect(coldPreferenceAdvice.level).toBeGreaterThanOrEqual(normalAdvice.level);
+      expect(veryColdPreferenceAdvice.level).toBeGreaterThanOrEqual(coldPreferenceAdvice.level);
+    });
+
+    it('默认偏好（0）应该不影响穿衣建议', () => {
+      const weather = { temp: '25°~15°', condition: '晴' };
+      
+      const withDefault = service.getCurrentAdvice(weather);
+      const withZero = service.getCurrentAdvice(weather, 0);
+
+      expect(withDefault.level).toBe(withZero.level);
+      expect(withDefault.sensation).toBe(withZero.sensation);
+    });
+  });
 });

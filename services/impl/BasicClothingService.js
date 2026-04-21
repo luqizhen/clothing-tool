@@ -3,7 +3,7 @@
  */
 class BasicClothingService {
 
-  getCurrentAdvice(weather) {
+  getCurrentAdvice(weather, tempPreference = 0) {
     // 获取温度（支持区间格式如 "24°~10°"）
     let tempMax, tempMin;
     if (typeof weather.temp === 'string' && weather.temp.includes('~')) {
@@ -15,27 +15,33 @@ class BasicClothingService {
       tempMin = weather.tempMin || weather.temp;
     }
     
+    // 应用温度偏好调整
+    // tempPreference 负值（怕热）→ 降低体感温度 → 建议更薄
+    // tempPreference 正值（怕冷）→ 提高体感温度 → 建议更厚
+    const adjustedAvg = (tempMax + tempMin) / 2 - tempPreference * 2;
+    const adjustedMax = tempMax - tempPreference * 1.5;
+    const adjustedMin = tempMin - tempPreference * 1.5;
+    
     const condition = weather.condition;
-    const tempRange = tempMax - tempMin; // 温差
-    const avgTemp = (tempMax + tempMin) / 2;
-    const level = this.getDressingLevel(avgTemp);
+    const tempRange = adjustedMax - adjustedMin; // 温差
+    const level = this.getDressingLevel(adjustedAvg);
     
     // 计算穿衣层数（温差越大，层数越多）
-    const layers = this.getLayerCount(tempRange, tempMax);
+    const layers = this.getLayerCount(tempRange, adjustedMax);
     
     return {
       level,
-      sensation: this.getSensation(avgTemp),
-      suggestion: this.getSuggestion(level, tempMax, tempMin, condition),
+      sensation: this.getSensation(adjustedAvg),
+      suggestion: this.getSuggestion(level, adjustedMax, adjustedMin, condition),
       tempMax,
       tempMin,
       tempRange,
       layers,
-      layersDetail: this.getLayersDetail(layers, tempMax, tempMin, condition),
-      topWear: this.getTopWearByLayers(layers, tempMax, tempMin),
-      bottomWear: this.getBottomWear(level, tempMin, condition),
-      shoes: this.getShoes(level, tempMin, condition),
-      accessories: this.getAccessories(weather, tempMin),
+      layersDetail: this.getLayersDetail(layers, adjustedMax, adjustedMin, condition),
+      topWear: this.getTopWearByLayers(adjustedMax, adjustedMin),
+      bottomWear: this.getBottomWear(level, adjustedMin, condition),
+      shoes: this.getShoes(level, adjustedMin, condition),
+      accessories: this.getAccessories(weather, adjustedMin),
       tips: this.getTips(weather, level, tempRange)
     };
   }
@@ -141,22 +147,40 @@ class BasicClothingService {
     return details;
   }
 
-  // 根据层数获取上衣建议
-  getTopWearByLayers(layers, tempMax, tempMin) {
+  // 根据温度获取上衣建议
+  getTopWearByLayers(tempMax, tempMin) {
+    const avgTemp = (tempMax + tempMin) / 2;
+    const layers = this.getLayerCount(tempMax - tempMin, tempMax);
+    
     if (layers === 0) return '短袖 + 短裤';
+    
+    // 内层描述
+    let inner;
+    if (tempMax >= 25) inner = '短袖/背心';
+    else if (tempMax >= 15) inner = '吸汗T恤';
+    else inner = '保暖内衣';
+    
+    // 中层描述
+    let middle;
     if (layers === 1) {
       if (tempMax >= 25) return '轻薄长袖/短袖';
       return '长袖T恤/薄外套';
+    } else if (layers >= 2) {
+      if (tempMin >= 15) middle = '薄针织衫';
+      else if (tempMin >= 5) middle = '毛衣/卫衣';
+      else middle = '加绒卫衣/轻薄羽绒服';
     }
-    if (layers === 2) {
-      if (tempMin >= 15) return 'T恤 + 薄外套';
-      if (tempMin >= 5) return '打底衫 + 毛衣/卫衣';
-      return '保暖内衣 + 毛衣 + 厚外套';
+    
+    // 外层描述
+    let outer;
+    if (layers >= 3) {
+      if (tempMin >= 10) outer = '防风外套';
+      else if (tempMin >= 0) outer = '风衣/轻薄羽绒服';
+      else outer = '厚羽绒服';
     }
-    // 三层
-    if (tempMin >= 10) return 'T恤 + 卫衣 + 防风外套';
-    if (tempMin >= 0) return '保暖内衣 + 毛衣 + 轻薄羽绒服';
-    return '保暖内衣 + 加绒卫衣 + 厚羽绒服';
+    
+    if (layers === 2) return inner + ' + ' + middle;
+    if (layers === 3) return inner + ' + ' + middle + ' + ' + outer;
   }
 
   // 下装建议

@@ -41,16 +41,16 @@ describe('FiveElementsLuckyColorService', () => {
       expect(result.fiveElements).toBeDefined();
     });
 
-    it('应该返回大吉颜色（2个）', () => {
+    it('应该返回大吉颜色（3个，来自日柱五行）', () => {
       const result = FiveElementsLuckyColorService.getLuckyColorInfo(2026, 4, 21);
       
-      expect(result.greatColors).toHaveLength(2);
+      expect(result.greatColors).toHaveLength(3);
       expect(result.greatColors[0]).toHaveProperty('name');
       expect(result.greatColors[0]).toHaveProperty('hex');
       expect(result.greatColors[0]).toHaveProperty('reason');
     });
 
-    it('应该返回次吉颜色（3个）', () => {
+    it('应该返回次吉颜色（3个，来自相生五行）', () => {
       const result = FiveElementsLuckyColorService.getLuckyColorInfo(2026, 4, 21);
       
       expect(result.goodColors).toHaveLength(3);

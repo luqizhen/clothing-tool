@@ -102,6 +102,29 @@
         <text class="tips-label">💡 温馨提示</text>
         <text wx:for="{{clothingAdvice.tips}}" wx:key="index" class="tip-item">• {{item}}</text>
       </view>
+
+      <!-- 温度偏好反馈 -->
+      <view class="temp-feedback">
+        <view class="feedback-header">
+          <text class="feedback-title">💡 温度感受调节</text>
+          <text class="feedback-reset" bindtap="onFeedback" data-type="reset" wx:if="{{tempPreference !== 0}}">重置</text>
+        </view>
+        <view class="slider-container">
+          <text class="slider-label left">怕热</text>
+          <view class="slider-track">
+            <view class="slider-ticks">
+              <text class="tick {{tempPreference === -2 ? 'active' : ''}}" catchtap="onFeedback" data-type="set" data-value="-2">偏薄</text>
+              <text class="tick {{tempPreference === -1 ? 'active' : ''}}" catchtap="onFeedback" data-type="set" data-value="-1">稍薄</text>
+              <text class="tick {{tempPreference === 0 ? 'active' : ''}}" catchtap="onFeedback" data-type="set" data-value="0">刚好</text>
+              <text class="tick {{tempPreference === 1 ? 'active' : ''}}" catchtap="onFeedback" data-type="set" data-value="1">稍厚</text>
+              <text class="tick {{tempPreference === 2 ? 'active' : ''}}" catchtap="onFeedback" data-type="set" data-value="2">偏厚</text>
+            </view>
+            <view class="slider-indicator" style="left: {{(tempPreference + 2) * 20}}%"></view>
+          </view>
+          <text class="slider-label right">怕冷</text>
+        </view>
+        <text class="feedback-hint" wx:if="{{tempPreference !== 0}}">穿衣建议已根据您的偏好调整</text>
+      </view>
     </view>
   </view>
 
@@ -131,7 +154,7 @@
       <!-- 幸运数字 -->
       <view class="lucky-numbers-row">
         <text class="numbers-label">幸运数字：</text>
-        <text class="numbers-value">{{luckyColor.luckyNumbers.join('  ')}}</text>
+        <text wx:for="{{luckyColor.luckyNumbers}}" wx:key="*this" class="numbers-value">{{item}}  </text>
       </view>
 
       <!-- 大吉颜色 -->
@@ -139,7 +162,7 @@
         <text class="section-title">🌟 大吉</text>
         <view class="color-row great-row">
           <view wx:for="{{luckyColor.greatColors}}" wx:key="index" class="color-box great" style="background-color: {{item.hex}}">
-            <text class="color-box-name" style="color: {{item.hex === '#FFFFFF' || item.hex === '#FFFDD0' || item.hex === '#F5F5DC' || item.hex === '#F7E7CE' || item.hex === '#90EE90' ? '#333' : '#FFF'}}">{{item.name}}</text>
+            <text class="color-box-name" style="color: {{item.hex === '#F5F5F5' || item.hex === '#F7E7CE' ? '#333' : '#FFF'}}">{{item.name}}</text>
           </view>
         </view>
         <view class="color-reasons">
@@ -152,7 +175,7 @@
         <text class="section-title">✨ 次吉</text>
         <view class="color-row good-row">
           <view wx:for="{{luckyColor.goodColors}}" wx:key="index" class="color-box good" style="background-color: {{item.hex}}">
-            <text class="color-box-name" style="color: {{item.hex === '#FFFFFF' || item.hex === '#FFFDD0' || item.hex === '#F5F5DC' || item.hex === '#F7E7CE' || item.hex === '#90EE90' ? '#333' : '#FFF'}}">{{item.name}}</text>
+            <text class="color-box-name" style="color: {{item.hex === '#F5F5F5' || item.hex === '#F7E7CE' ? '#333' : '#FFF'}}">{{item.name}}</text>
           </view>
         </view>
         <view class="color-reasons">
@@ -167,13 +190,13 @@
     <view class="card-header">
       <text class="card-title">📅 未来预报</text>
     </view>
-    <view class="forecast-list">
-      <view wx:for="{{forecasts}}" wx:key="index" class="forecast-item">
-        <text class="forecast-date">{{formatDate(item.date)}}</text>
+    <view class="forecast-list" wx:if="{{forecasts.length > 0}}">
+      <view wx:for="{{forecasts}}" wx:key="index" wx:if="{{index < 4}}" class="forecast-item">
+        <text class="forecast-date">{{item.shortDate}}</text>
         <text class="forecast-condition">{{item.conditionDay}}</text>
         <view class="forecast-temps">
-          <text class="temp-max">{{item.tempMax}}°</text>
           <text class="temp-min">{{item.tempMin}}°</text>
+          <text class="temp-max">{{item.tempMax}}°</text>
         </view>
       </view>
     </view>

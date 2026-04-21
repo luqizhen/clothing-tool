@@ -108,8 +108,8 @@ const serviceLocator = {
     return this.weatherService.getForecast(cityName, days, startDateStr);
   },
 
-  getClothingAdvice(currentWeather) {
-    return this.clothingService.getCurrentAdvice(currentWeather);
+  getClothingAdvice(currentWeather, tempPreference = 0) {
+    return this.clothingService.getCurrentAdvice(currentWeather, tempPreference);
   },
 
   getTodayLuckyColor(year, month, day) {

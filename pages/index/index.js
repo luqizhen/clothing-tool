@@ -154,7 +154,10 @@ Page({
       ping: '平平',
       shengwo: '慎用',
       ke: '不宜'
-    }
+    },
+
+    // 温度偏好：-2偏冷到+2偏热，0为中性
+    tempPreference: 0
   },
 
   onLoad() {
@@ -174,6 +177,10 @@ Page({
 
     // 优先使用保存的城市
     const savedCity = wx.getStorageSync('selectedCity');
+    const savedTempPref = wx.getStorageSync('tempPreference');
+    if (savedTempPref !== '') {
+      this.setData({ tempPreference: savedTempPref });
+    }
     if (savedCity) {
       this.updateCityAndLoad(savedCity);
     } else {
@@ -289,7 +296,14 @@ Page({
       }
       
       const clothingAdvice = serviceLocator.getClothingAdvice(currentWeather);
-      this.setData({ currentWeather, clothingAdvice, forecasts });
+      
+      // 在加载时就格式化日期
+      const formattedForecasts = forecasts.slice(0, 4).map(f => ({
+        ...f,
+        shortDate: this.getShortDate(f.date)
+      }));
+      
+      this.setData({ currentWeather, clothingAdvice, forecasts: formattedForecasts });
     } catch (error) {
       console.error('加载天气数据失败:', error);
       wx.showToast({ title: '获取天气失败', icon: 'none' });
@@ -388,12 +402,56 @@ Page({
     return `${month}月${day}日 ${weekday}`;
   },
 
-  // 格式化预报日期
-  formatDate(dateStr) {
-    const date = new Date(dateStr);
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
-    return `${year}/${month}/${day}`;
+  // 获取预报日期的简短格式
+  getShortDate(dateStr) {
+    console.log('getShortDate called with:', dateStr, typeof dateStr);
+    if (!dateStr || dateStr === 'undefined') return '未知';
+    
+    // 今天/明天判断
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowStr = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+    
+    if (dateStr === todayStr) return '今天';
+    if (dateStr === tomorrowStr) return '明天';
+    
+    // 解析其他日期
+    const parts = dateStr.split('-');
+    if (parts.length >= 3) {
+      const day = parseInt(parts[2], 10);
+      const month = parseInt(parts[1], 10);
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const weekdayIndex = new Date(parseInt(parts[0], 10), month - 1, day).getDay();
+      return `${month}/${day} ${weekdays[weekdayIndex]}`;
+    }
+    
+    return dateStr;
+  },
+
+  // 温度偏好反馈
+  onFeedback(e) {
+    const type = e.currentTarget.dataset.type;
+    let { tempPreference } = this.data;
+
+    if (type === 'set') {
+      // 直接设置偏好值
+      tempPreference = parseInt(e.currentTarget.dataset.value, 10);
+    } else if (type === 'reset') {
+      tempPreference = 0;
+    } else if (type === 'cooler') {
+      tempPreference = Math.max(-2, tempPreference - 1);
+    } else if (type === 'warmer') {
+      tempPreference = Math.min(2, tempPreference + 1);
+    }
+
+    this.setData({ tempPreference });
+    wx.setStorageSync('tempPreference', tempPreference);
+
+    // 应用新的偏好重新计算穿衣建议
+    const clothingAdvice = serviceLocator.getClothingAdvice(this.data.currentWeather, tempPreference);
+    this.setData({ clothingAdvice });
   }
 });
