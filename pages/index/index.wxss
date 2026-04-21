@@ -80,6 +80,25 @@
   border-radius: 20rpx;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.help-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4A90E2;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+  border-radius: 50%;
+}
+
 /* 当前天气 */
 .weather-card.current {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -862,4 +881,61 @@
   margin-top: 16rpx;
   padding-top: 16rpx;
   border-top: 1rpx solid #e0e0e0;
+}
+
+/* 幸运色帮助弹窗 */
+.help-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.help-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 650rpx;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-content {
+  padding: 30rpx;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.help-section {
+  margin-bottom: 30rpx;
+}
+
+.help-section:last-child {
+  margin-bottom: 0;
+}
+
+.help-section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 16rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #4A90E2;
+}
+
+.help-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  display: block;
 }

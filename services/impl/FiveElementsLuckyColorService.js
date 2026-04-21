@@ -57,27 +57,30 @@ function getDateInfo(year, month, day) {
   };
 }
 
-// 根据日柱天干判断五行喜用
-function getDayWuXing(dayGanIndex) {
-  // 甲乙木、丙丁火、戊己土、庚辛金、壬癸水
+// 根据日柱地支判断五行大环境
+function getDayWuXing(dayZhiIndex) {
+  // 地支顺序：子0、丑1、寅2、卯3、辰4、巳5、午6、未7、申8、酉9、戌10、亥11
+  // 五行：子亥水、寅卯木、巳午火、申酉金、辰戌丑未土
   const wuXingMap = {
-    0: '木', // 甲
-    1: '木', // 乙
-    2: '火', // 丙
-    3: '火', // 丁
-    4: '土', // 戊
-    5: '土', // 己
-    6: '金', // 庚
-    7: '金', // 辛
-    8: '水', // 壬
-    9: '水'  // 癸
+    0: '水',  // 子
+    1: '土',  // 丑
+    2: '木',  // 寅
+    3: '木',  // 卯
+    4: '土',  // 辰
+    5: '火',  // 巳
+    6: '火',  // 午
+    7: '土',  // 未
+    8: '金',  // 申
+    9: '金',  // 酉
+    10: '土', // 戌
+    11: '水'  // 亥
   };
-  return wuXingMap[dayGanIndex];
+  return wuXingMap[dayZhiIndex];
 }
 
-// 根据日柱天干获取幸运数字
-function getLuckyNumbers(dayGanIndex) {
-  const baseNum = (dayGanIndex + 1) * 3 % 10 + 1;
+// 根据日柱地支获取幸运数字
+function getLuckyNumbers(dayZhiIndex) {
+  const baseNum = (dayZhiIndex % 10) + 1;
   return [
     baseNum,
     (baseNum + 3) % 10 || 10,
@@ -94,19 +97,19 @@ function getLuckyColorInfo(year, month, day) {
   // 获取日期信息
   const dateInfo = getDateInfo(year, month, day);
   
-  // 获取日柱天支索引（用于判断五行）
+  // 获取日柱地支索引（用于判断五行）
   const dayZhiIndex = lunar.getDayZhiIndex();
   const dayWuXing = getDayWuXing(dayZhiIndex);
   
   // 找到当前五行在循环中的位置
   const currentIdx = WUXING_CYCLE.indexOf(dayWuXing);
   
-  // 大吉：日柱五行（3色）
-  const greatWuXing = dayWuXing;
+  // 大吉：相生五行（3色）- 生扶日柱五行
+  const greatWuXing = WUXING_CYCLE[currentIdx + 1];
   const greatColors = [...(WUXING_COLORS[greatWuXing] || [])];
-  
-  // 次吉：相生五行（3色）
-  const goodWuXing = WUXING_CYCLE[currentIdx + 1];
+
+  // 次吉：日柱五行（3色）
+  const goodWuXing = dayWuXing;
   const goodColors = [...(WUXING_COLORS[goodWuXing] || [])];
   
   // 幸运数字

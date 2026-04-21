@@ -132,7 +132,10 @@
   <view class="lucky-card">
     <view class="card-header">
       <text class="card-title">🎨 今日幸运色</text>
-      <text class="five-elements">{{luckyColor.fiveElements}}行属</text>
+      <view class="header-right">
+        <text class="five-elements">{{luckyColor.fiveElements}}行属</text>
+        <text class="help-icon" bindtap="onShowLuckyHelp">?</text>
+      </view>
     </view>
     <view class="card-content">
       <!-- 日期信息 -->
@@ -237,6 +240,30 @@
           <text class="picker-current">{{currentDate}}</text>
         </view>
       </picker>
+    </view>
+  </view>
+
+  <!-- 幸运色帮助弹窗 -->
+  <view class="help-modal" bindtap="onCloseLuckyHelp" wx:if="{{showLuckyHelp}}">
+    <view class="help-panel" catchtap="stopPropagation">
+      <view class="picker-header">
+        <text class="picker-title">📖 幸运色说明</text>
+        <text class="picker-close" bindtap="onCloseLuckyHelp">✕</text>
+      </view>
+      <scroll-view scroll-y class="help-content">
+        <view class="help-section">
+          <text class="help-section-title">🔮 五行判断原理</text>
+          <text class="help-text">{{luckyHelp.wuxing}}</text>
+        </view>
+        <view class="help-section">
+          <text class="help-section-title">🎨 幸运色选取原理</text>
+          <text class="help-text">{{luckyHelp.color}}</text>
+        </view>
+        <view class="help-section">
+          <text class="help-section-title">🔢 幸运数字选取原理</text>
+          <text class="help-text">{{luckyHelp.number}}</text>
+        </view>
+      </scroll-view>
     </view>
   </view>
 </view>

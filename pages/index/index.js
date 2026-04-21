@@ -157,7 +157,15 @@ Page({
     },
 
     // 温度偏好：-2偏冷到+2偏热，0为中性
-    tempPreference: 0
+    tempPreference: 0,
+
+    // 幸运色帮助弹窗
+    showLuckyHelp: false,
+    luckyHelp: {
+      wuxing: '根据日柱地支判断当日五行大环境气场。地支共12个，对应五行：寅卯属木、巳午属火、申酉属金、亥子属水、辰戌丑未属土。例如日柱为"戊子"，地支"子"属水，则当日五行属水。',
+      color: '大吉色：生扶日柱五行的相生颜色（水生木，故木行绿色系为水日大吉）。次吉色：日柱五行本身的颜色（水行黑色/蓝色系为次吉）。',
+      number: '根据日柱地支计算：子1、丑2、寅3、卯4、辰5、巳6、午7、未8、申9、酉10、戌11、亥12（模10取1-10）。如子=1，则幸运数为1及相关数理组合。'
+    }
   },
 
   onLoad() {
@@ -453,5 +461,15 @@ Page({
     // 应用新的偏好重新计算穿衣建议
     const clothingAdvice = serviceLocator.getClothingAdvice(this.data.currentWeather, tempPreference);
     this.setData({ clothingAdvice });
+  },
+
+  // 打开幸运色帮助弹窗
+  onShowLuckyHelp() {
+    this.setData({ showLuckyHelp: true });
+  },
+
+  // 关闭幸运色帮助弹窗
+  onCloseLuckyHelp() {
+    this.setData({ showLuckyHelp: false });
   }
 });
