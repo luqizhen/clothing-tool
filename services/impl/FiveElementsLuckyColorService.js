@@ -78,15 +78,18 @@ function getDayWuXing(dayZhiIndex) {
   return wuXingMap[dayZhiIndex];
 }
 
-// 根据日柱地支获取幸运数字
+// 根据日柱地支获取幸运数字（河图数字）
 function getLuckyNumbers(dayZhiIndex) {
-  const baseNum = (dayZhiIndex % 10) + 1;
-  return [
-    baseNum,
-    (baseNum + 3) % 10 || 10,
-    (baseNum + 7) % 10 || 10,
-    (baseNum + 9) % 10 || 10
-  ];
+  // 河图固定数字
+  const hetuNumbers = {
+    '水': [1, 6],
+    '火': [2, 7],
+    '木': [3, 8],
+    '金': [4, 9],
+    '土': [5, 10]
+  };
+  const dayWuXing = getDayWuXing(dayZhiIndex);
+  return hetuNumbers[dayWuXing] || [5, 10];
 }
 
 // 主函数：获取今日幸运色信息
