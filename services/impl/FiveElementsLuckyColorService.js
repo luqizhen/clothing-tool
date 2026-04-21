@@ -94,9 +94,9 @@ function getLuckyColorInfo(year, month, day) {
   // 获取日期信息
   const dateInfo = getDateInfo(year, month, day);
   
-  // 获取日柱天干索引（用于判断五行）
-  const dayGanIndex = lunar.getDayGanIndex();
-  const dayWuXing = getDayWuXing(dayGanIndex);
+  // 获取日柱天支索引（用于判断五行）
+  const dayZhiIndex = lunar.getDayZhiIndex();
+  const dayWuXing = getDayWuXing(dayZhiIndex);
   
   // 找到当前五行在循环中的位置
   const currentIdx = WUXING_CYCLE.indexOf(dayWuXing);
@@ -110,7 +110,7 @@ function getLuckyColorInfo(year, month, day) {
   const goodColors = [...(WUXING_COLORS[goodWuXing] || [])];
   
   // 幸运数字
-  const luckyNumbers = getLuckyNumbers(dayGanIndex);
+  const luckyNumbers = getLuckyNumbers(dayZhiIndex);
   
   return {
     date: dateInfo.date,
